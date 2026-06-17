@@ -1,0 +1,797 @@
+```html
+<!--
+SAVE AS: index.html
+
+PROFILE IMAGE:
+Create folder: images/
+Place your image as:
+images/profile.jpg
+
+Portfolio by M. Deekshith Reddy
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>M. Deekshith Reddy | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#080811;
+--card:#111827;
+--primary:#8b5cf6;
+--secondary:#06b6d4;
+--text:#ffffff;
+--gray:#b8bcc7;
+--border:rgba(255,255,255,.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 20%, rgba(139,92,246,.15), transparent 25%),
+radial-gradient(circle at 80% 30%, rgba(6,182,212,.15), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(139,92,246,.12), transparent 30%);
+z-index:-1;
+}
+
+.container{
+width:min(1200px,90%);
+margin:auto;
+}
+
+section{
+padding:100px 0;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:999;
+backdrop-filter:blur(15px);
+background:rgba(8,8,17,.8);
+border-bottom:1px solid var(--border);
+}
+
+.nav-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-weight:700;
+font-size:1.2rem;
+color:var(--secondary);
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:var(--secondary);
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+}
+
+.hero-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.hero-text h3{
+color:var(--secondary);
+margin-bottom:10px;
+}
+
+.hero-text h1{
+font-size:4rem;
+line-height:1.1;
+}
+
+.hero-text p{
+margin-top:20px;
+line-height:1.9;
+color:var(--gray);
+}
+
+.typing{
+margin-top:10px;
+font-size:1.1rem;
+font-weight:600;
+color:var(--primary);
+}
+
+.hero-buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.btn{
+padding:14px 28px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+color:white;
+}
+
+.btn-secondary{
+border:1px solid var(--secondary);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+/* PROFILE */
+
+.profile-wrapper{
+display:flex;
+justify-content:center;
+}
+
+.profile-box{
+width:350px;
+height:350px;
+padding:6px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+animation:glow 4s infinite;
+}
+
+.profile-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+}
+
+@keyframes glow{
+50%{
+box-shadow:0 0 35px rgba(6,182,212,.5);
+}
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:2.5rem;
+}
+
+.section-title span{
+color:var(--secondary);
+}
+
+/* ABOUT */
+
+.about-content{
+max-width:900px;
+margin:auto;
+text-align:center;
+line-height:2;
+color:var(--gray);
+}
+
+/* CARDS */
+
+.skills-grid,
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.skill-card,
+.project-card,
+.achievement{
+background:var(--card);
+padding:25px;
+border-radius:18px;
+border:1px solid var(--border);
+position:relative;
+overflow:hidden;
+transition:.35s;
+}
+
+.skill-card::after,
+.project-card::after,
+.achievement::after{
+content:'';
+position:absolute;
+left:0;
+bottom:0;
+width:0;
+height:3px;
+background:linear-gradient(
+90deg,
+#06b6d4,
+#3b82f6,
+#60a5fa
+);
+transition:.4s;
+}
+
+.skill-card:hover::after,
+.project-card:hover::after,
+.achievement:hover::after{
+width:100%;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.achievement:hover{
+transform:translateY(-8px);
+border-color:rgba(59,130,246,.3);
+}
+
+.skill-card h3,
+.project-card h3{
+margin-bottom:12px;
+color:var(--secondary);
+}
+
+.skill-card p,
+.project-card p{
+color:var(--gray);
+line-height:1.8;
+}
+
+/* TECH TAGS */
+
+.tech-stack{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
+}
+
+.tech-stack span{
+background:rgba(139,92,246,.15);
+color:#d8b4fe;
+padding:6px 12px;
+border-radius:50px;
+font-size:13px;
+}
+
+/* PROJECT BUTTON */
+
+.project-btn{
+display:inline-block;
+margin-top:18px;
+text-decoration:none;
+font-weight:600;
+color:var(--secondary);
+transition:.3s;
+}
+
+.project-btn:hover{
+color:white;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-list{
+display:grid;
+gap:20px;
+}
+
+/* GITHUB */
+
+.github-box{
+max-width:800px;
+margin:auto;
+text-align:center;
+background:var(--card);
+padding:40px;
+border-radius:20px;
+border:1px solid var(--border);
+}
+
+.github-box p{
+color:var(--gray);
+margin:20px 0;
+}
+
+/* CONTACT */
+
+.contact-box{
+text-align:center;
+}
+
+.contact-links{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.contact-links a{
+text-decoration:none;
+padding:14px 22px;
+border-radius:12px;
+background:var(--card);
+color:white;
+border:1px solid var(--border);
+transition:.3s;
+}
+
+.contact-links a:hover{
+transform:translateY(-3px);
+border-color:var(--secondary);
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+border-top:1px solid var(--border);
+color:var(--gray);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero-content{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero-text h1{
+font-size:2.8rem;
+}
+
+.profile-box{
+width:260px;
+height:260px;
+}
+
+.nav-links{
+display:none;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-container">
+
+<div class="logo">
+Deekshith.dev
+</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#achievements">Achievements</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div class="hero-text">
+
+<h3>Hello, I'm</h3>
+
+<h1>M. Deekshith Reddy</h1>
+
+<div class="typing"> ECE Student | IoT Enthusiast | Python Developer </div>
+
+<p>
+Building intelligent systems through Embedded Electronics,
+IoT, Telecommunications, Signal Processing and Software Engineering.
+Passionate about Radio Frequencies, Embedded Systems,
+Arduino, ESP32 and modern technologies.
+</p>
+
+<div class="hero-buttons">
+<a href="#projects" class="btn btn-primary">View Projects</a>
+<a href="#contact" class="btn btn-secondary">Contact Me</a>
+</div>
+
+</div>
+
+<div class="profile-wrapper">
+
+<div class="profile-box">
+<img src="WhatsApp Image 2026-06-07 at 1.58.59 PM (Edited).jpeg" alt="Profile Image">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-title">
+<h2>About <span>Me</span></h2>
+</div>
+
+<div class="about-content">
+
+I am a first-year Electronics and Communication Engineering student at CMR Engineering College.
+
+My passion lies in understanding how hardware works at the circuit and logic level. I am deeply interested in Embedded Systems, IoT, Radio Frequency Systems, Signal Processing and Telecommunications.
+
+My goal is to become an engineer who transforms innovative ideas into impactful real-world solutions through technology.
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Technical <span>Skills</span></h2>
+</div>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+<h3>Embedded Systems</h3>
+<p>Arduino, ESP32, Sensors & Hardware Integration</p>
+</div>
+
+<div class="skill-card">
+<h3>IoT Development</h3>
+<p>Smart Devices, Automation & Connectivity</p>
+</div>
+
+<div class="skill-card">
+<h3>Programming</h3>
+<p>Python, C Programming & Problem Solving</p>
+</div>
+
+<div class="skill-card">
+<h3>Tools</h3>
+<p>Streamlit, Blynk & Linux Fundamentals</p>
+</div>
+
+<div class="skill-card">
+<h3>RF & Telecom</h3>
+<p>Signals, Communication Systems & RF Concepts</p>
+</div>
+
+<div class="skill-card">
+<h3>Soft Skills</h3>
+<p>Adaptability, Teamwork & Quick Learning</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Featured <span>Projects</span></h2>
+</div>
+
+<div class="projects-grid">
+
+<div class="project-card">
+
+<h3>Smart Landslide Alert Management System</h3>
+
+<p>
+IoT-based early warning system for detecting potential landslides using soil monitoring and real-time alerts.
+</p>
+
+<div class="tech-stack">
+<span>ESP32</span>
+<span>Blynk</span>
+<span>IoT</span>
+<span>Embedded C</span>
+</div>
+
+<a href="https://www.linkedin.com/posts/m-deekshith-reddy-ece_iot-esp32-embeddedsystems-ugcPost-7473032169788125184-OYrj/" target="_blank" class="project-btn">
+View Project Details →
+</a>
+
+</div>
+
+<div class="project-card">
+
+<h3>Hands-Free Switch Control</h3>
+
+<p>
+Contactless automation system that enables switching operations without physical interaction.
+</p>
+
+<div class="tech-stack">
+<span>Arduino</span>
+<span>Sensors</span>
+<span>Automation</span>
+</div>
+
+<a href="https://www.linkedin.com/posts/m-deekshith-reddy-ece_hands-free-switch-control-using-arduino-ugcPost-7398341240620183553-gm7x/" target="_blank" class="project-btn">
+View Project Details →
+</a>
+
+</div>
+
+<div class="project-card">
+
+<h3>GPS Tracking System</h3>
+
+<p>
+Real-time GPS monitoring project using embedded hardware and tracking technologies.
+</p>
+
+<div class="tech-stack">
+<span>Arduino</span>
+<span>GPS</span>
+<span>Embedded</span>
+</div>
+
+<a href="https://www.linkedin.com/posts/m-deekshith-reddy-ece_my-mini-project-on-gps-tracking-im-a-ugcPost-7397889017599426560-E-kI/" target="_blank" class="project-btn">
+View Project Details →
+</a>
+
+</div>
+
+<div class="project-card">
+
+<h3>Smart Drainage Water Management</h3>
+
+<p>
+Smart monitoring system designed to prevent drainage overflow using sensors and automation.
+</p>
+
+<div class="tech-stack">
+<span>IoT</span>
+<span>ESP32</span>
+<span>Automation</span>
+</div>
+
+<a href="https://www.linkedin.com/posts/m-deekshith-reddy-ece_hackathon-achievement-smart-drainage-ugcPost-7390057241653100544-UjVw/" target="_blank" class="project-btn">
+View Project Details →
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="achievements">
+
+<div class="container">
+
+<div class="section-title">
+<h2>My <span>Achievements</span></h2>
+</div>
+
+<div class="achievement-list">
+
+<div class="achievement">
+🏆 Smart India Hackathon Internal Hackathon 2025 - 2nd Prize
+</div>
+
+<div class="achievement">
+🎓 IDE Bootcamp Participant
+</div>
+
+<div class="achievement">
+🚀 Built Multiple IoT & Embedded Projects
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<!-- <div class="container">
+
+<div class="section-title">
+<h2>GitHub <span>Profile</span></h2>
+</div>
+
+<div class="github-box">
+
+<p>
+I actively use GitHub to document projects, explore IoT solutions,
+and continuously improve my development skills.
+</p>
+
+<a href="https://github.com/deekshith1602"
+target="_blank"
+class="btn btn-primary">
+
+Visit GitHub
+
+</a>
+
+</div>
+
+</div> -->
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Contact <span>Me</span></h2>
+</div>
+
+<div class="contact-box">
+
+<div class="contact-links">
+
+<a href="mailto:alphadeekshith@gmail.com">
+Email
+</a>
+
+<a href="https://github.com/deekshith1602" target="_blank">
+GitHub
+</a>
+
+<a href="https://www.linkedin.com/in/m-deekshith-reddy-ece" target="_blank">
+LinkedIn
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 M. Deekshith Reddy | ECE Student | IoT Enthusiast | Python Developer
+</footer>
+
+</body>
+</html>
+
+<!-- 
+<script>
+
+const texts = [
+"ECE Student",
+"IoT Enthusiast",
+"Embedded Systems Developer",
+"Python Developer"
+];
+
+let count = 0;
+let index = 0;
+let currentText = '';
+let letter = '';
+
+(function type(){
+
+if(count === texts.length){
+count = 0;
+}
+
+currentText = texts[count];
+letter = currentText.slice(0, ++index);
+
+document.getElementById('typing').textContent = letter;
+
+if(letter.length === currentText.length){
+
+setTimeout(() => {
+index = 0;
+count++;
+type();
+},1500);
+
+}else{
+
+setTimeout(type,80);
+
+}
+
+})();
+
+</script>
+
+</body>
+</html>
+```
+
+
+<a href="https://github.com/deekshith1602" target="_blank">
+GitHub
+</a>
+
+<a href="https://www.linkedin.com/in/m-deekshith-reddy-ece" target="_blank">
+LinkedIn
+</a>
+
+</div>
+
+</div>
+
+</div>
+</section>
+-->
+
